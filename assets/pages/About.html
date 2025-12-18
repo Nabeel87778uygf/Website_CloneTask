@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CrowFund</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Copy all your main CSS styles here */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+        }
+
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            margin-left: 30px;
+            margin-top: -10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d1d5db;
+        }
+
+        .hero {
+            position: relative;
+            height: 60vh;
+            padding-top: 90px;
+            background-size: cover;
+            background-position: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('../images/image-hero-desktop.jpg');
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            margin-top: -128px;
+
+            z-index: 20;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .logo-circle {
+            width: 56px;
+            height: 56px;
+            background-color: #111827;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        .card-body {
+            padding: 40px 48px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #111827;
+        }
+
+        .card-subtitle {
+            color: #4b5563;
+            margin-bottom: 32px;
+            font-size: 16px;
+        }
+
+        .button-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .btn {
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: #0d9488;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 24px;
+        }
+
+        .btn-primary:hover {
+            background-color: #0f766e;
+        }
+
+        .btn-secondary {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f3f4f6;
+            padding: 16px 40px;
+            border-radius: 50px;
+            color: #111827;
+            justify-content: center;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+        }
+
+        /* Mobile Overlay */
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Hamburger Menu - Hidden by default */
+        .hamburger {
+            display: none;
+            font-size: 26px;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* About Page Specific Styles */
+        .about-content {
+            padding: 40px 48px;
+        }
+
+        .about-section {
+            margin-bottom: 40px;
+        }
+
+        .about-section h2 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #0d9488;
+        }
+
+        .about-section p {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+
+        .mission-card,
+        .vision-card {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .mission-card h3,
+        .vision-card h3 {
+            color: #0d9488;
+            font-size: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mission-card h3 i,
+        .vision-card h3 i {
+            font-size: 24px;
+        }
+
+        .team-section {
+            margin-top: 48px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 24px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #0d9488;
+        }
+
+        .member-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .member-role {
+            color: #0d9488;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .member-desc {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .contact-section {
+            background: #f8fafc;
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #0d9488;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .contact-details h4 {
+            color: #111827;
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+
+        .contact-details p {
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 16px 16px;
+                position: relative;
+                background-color: rgba(0, 0, 0, 0.7);
+                backdrop-filter: blur(5px);
+                -webkit-backdrop-filter: blur(5px);
+                z-index: 100;
+
+            }
+
+            .logo {
+                margin: 0;
+                font-size: 20px;
+            }
+
+            .nav-links {
+                display: none;
+
+            }
+
+            .hamburger {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 26px;
+                cursor: pointer;
+                z-index: 1001;
+                position: absolute;
+                top: 20px;
+                /* Increased from 16px */
+                right: 20px;
+                /* Increased from 16px */
+
+                /* top: 16px;
+                right: 16px; */
+                margin: 0;
+                display: block !important;
+                margin-left: auto;
+            }
+
+            .hamburger:focus~.nav-links,
+            .hamburger:active~.nav-links {
+                display: flex;
+                position: fixed;
+                top: 72px;
+                left: 20px;
+                right: 20px;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                gap: 0;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+                z-index: 1000;
+                margin-right: 0;
+                max-height: calc(100vh - 100px);
+                overflow-y: auto;
+            }
+
+            .hamburger:focus~.mobile-overlay,
+            .hamburger:active~.mobile-overlay {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .hamburger:focus i::before,
+            .hamburger:active i::before {
+                content: "\f00d";
+            }
+
+            .nav-links a {
+                color: #111827;
+                padding: 16px;
+                border-radius: 4px;
+                transition: background-color 0.3s ease;
+                text-align: center;
+                font-weight: 500;
+                font-size: 16px;
+            }
+
+            .nav-links a:hover {
+                background-color: #f3f4f6;
+                color: #111827;
+            }
+
+            .mobile-overlay:active~.nav-links,
+            .mobile-overlay:focus~.nav-links {
+                display: none;
+            }
+
+            .mobile-overlay:active,
+            .mobile-overlay:focus {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            .hero {
+                height: 70vh;
+
+            }
+
+            .container {
+                margin-top: -96px;
+                padding: 0 16px;
+            }
+
+            .card-body {
+                padding: 32px 24px;
+            }
+
+            .card-title {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-secondary {
+                padding: 16px 24px;
+            }
+
+
+            .about-content {
+                padding: 32px 24px;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 485px) {
+            .hero {
+                height: 50vh;
+            }
+
+            .container {
+                margin-top: -80px;
+            }
+
+            .card-body {
+                padding: 32px 24px;
+            }
+
+            .card-title {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .about-content {
+                padding: 24px 20px;
+            }
+
+            .mission-card,
+            .vision-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">CrowFund</div>
+        <button class="hamburger" id="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="#discover">Discover</a>
+            <a href="#started">Get Started</a>
+        </div>
+        <div class="mobile-overlay"></div>
+    </nav>
+
+    <div class="hero"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <div class="logo-circle">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 3h8l4 8-4 10h-8l4-10-4-8zm10 0h8l-4 8 4 10h-8l-4-10 4-8z" />
+                    </svg>
+                </div>
+            </div>
+            <div class="card-body">
+                <h1 class="card-title">About CrowFund</h1>
+                <p class="card-subtitle">Empowering innovators and creators through community-backed funding</p>
+                <div class="button-group">
+                    <a href="../../index.html" class="btn btn-primary">Back to Home</a>
+                    <button class="btn btn-secondary">
+                        <div class="bookmark-icon">
+                            <i class="fa-solid fa-bookmark bookmark-svg"></i>
+                        </div>
+                        <span class="bookmark-text">Follow Us</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="about-content">
+                <div class="about-section">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2020, CrowFund began with a simple mission: to connect innovative ideas with
+                        passionate supporters. We believe that great ideas shouldn't be limited by traditional funding
+                        barriers.</p>
+                    <p>What started as a small platform for local creators has grown into a global community of
+                        backers, innovators, and dreamers. We've helped launch over 5,000 projects, raising more than
+                        $100 million for creative ventures worldwide.</p>
+                </div>
+
+                <div class="mission-vision">
+                    <div class="mission-card">
+                        <h3><i class="fa-solid fa-bullseye"></i> Our Mission</h3>
+                        <p>To democratize funding and make it accessible to everyone with a great idea, regardless of
+                            their background or connections.</p>
+                    </div>
+                    <div class="vision-card">
+                        <h3><i class="fa-solid fa-eye"></i> Our Vision</h3>
+                        <p>A world where every innovative idea gets the chance to become reality through community
+                            support and collaboration.</p>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h2>How We Work</h2>
+                    <p>CrowFund operates on a reward-based crowdfunding model. Project creators set a funding goal and
+                        deadline. If the goal is met, funds are collected and the project moves forward. If not, no
+                        funds change hands.</p>
+                    <p>We charge a 5% fee on successfully funded projects, which helps us maintain our platform,
+                        provide support to creators, and continue improving our services.</p>
+                </div>
+
+                <div class="team-section">
+                    <h2>Meet Our Team</h2>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-img">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <h3 class="member-name">Sarah Johnson</h3>
+                            <p class="member-role">CEO & Founder</p>
+                            <p class="member-desc">Former venture capitalist with 15+ years of experience in startup
+                                funding and development.</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-img">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <h3 class="member-name">Michael Chen</h3>
+                            <p class="member-role">CTO</p>
+                            <p class="member-desc">Tech visionary with expertise in building scalable platforms and
+                                secure payment systems.</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-img">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <h3 class="member-name">Emma Rodriguez</h3>
+                            <p class="member-role">Community Director</p>
+                            <p class="member-desc">Passionate about building communities and supporting creators through
+                                their journey.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-section">
+                    <h2>Get In Touch</h2>
+                    <p>Have questions about our platform or need support with your project? We're here to help!</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email Us</h4>
+                                <p>support@crowfund.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Call Us</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Visit Us</h4>
+                                <p>123 Innovation Street<br>San Francisco, CA 94107</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const overlay = document.querySelector('.mobile-overlay');
+
+            hamburger.addEventListener('click', function () {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                overlay.style.opacity = overlay.style.opacity === '1' ? '0' : '1';
+                overlay.style.visibility = overlay.style.visibility === 'visible' ? 'hidden' : 'visible';
+
+                // Change hamburger icon
+                const icon = hamburger.querySelector('i');
+                if (navLinks.style.display === 'flex') {
+                    icon.className = 'fa-solid fa-times';
+                } else {
+                    icon.className = 'fa-solid fa-bars';
+                }
+            });
+
+            overlay.addEventListener('click', function () {
+                navLinks.style.display = 'none';
+                overlay.style.opacity = '0';
+                overlay.style.visibility = 'hidden';
+                hamburger.querySelector('i').className = 'fa-solid fa-bars';
+            });
+
+            // Close menu when clicking on a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function () {
+                    navLinks.style.display = 'none';
+                    overlay.style.opacity = '0';
+                    overlay.style.visibility = 'hidden';
+                    hamburger.querySelector('i').className = 'fa-solid fa-bars';
+                });
+            });
+
+            // Close menu with Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                    overlay.style.opacity = '0';
+                    overlay.style.visibility = 'hidden';
+                    hamburger.querySelector('i').className = 'fa-solid fa-bars';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
